@@ -20,34 +20,24 @@
 
 <body>
 
-    <div id="appLoader"
-        style="position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:99999; display:flex; justify-content:center; align-items:center; flex-direction:column; gap:15px;">
-        <div class="spinner"
-            style="width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #4e54c8; border-radius: 50%; animation: spin 1s linear infinite;">
-        </div>
-        <h3 style="font-family:'Poppins'; color:#4e54c8;">Cargando Cabañas...</h3>
+    <div id="appLoader" class="app-loader">
+        <div class="spinner"></div>
+        <h3>Cargando Cabañas...</h3>
     </div>
-
-    <style>
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-    </style>
 
     <header>
         <div class="search-bar">
             <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Buscar por nombre..." onkeyup="searchBooking()">
+            <input type="text" id="searchInput" placeholder="Buscar huésped, cabaña o teléfono..."
+                onkeyup="searchBooking()">
+            <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" title="Limpiar búsqueda"
+                style="display:none;">
+                <i class="fas fa-times"></i>
+            </button>
         </div>
 
         <div class="brand">
-            <i class="fas fa-mountain-sun fa-2x"></i>
+            <i class="fas fa-mountain-sun"></i>
             <div class="brand-text">
                 <h1>Mis Cabañas</h1>
                 <p>Panel de Administración</p>
@@ -55,8 +45,10 @@
         </div>
 
         <div class="header-actions">
-            <button class="btn btn-outline" onclick="exportToPDF()" title="Descargar Reporte PDF"
-                style="color: #e74c3c; border-color: #e74c3c;">
+            <button class="btn-outline" id="btnTheme" onclick="toggleTheme()" title="Cambiar tema claro/oscuro">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn-outline btn-pdf" onclick="exportToPDF()" title="Descargar Reporte PDF">
                 <i class="fas fa-file-pdf"></i>
             </button>
         </div>
@@ -75,34 +67,46 @@
                 <div class="stat-card">
                     <div class="icon-box blue"><i class="fas fa-bed"></i></div>
                     <div>
-                        <span>Reservas del mes</span>
+                        <span>Reservas del Mes</span>
                         <strong id="monthOccupancy">0</strong>
                     </div>
                 </div>
                 <div class="stat-card action-card" onclick="openModal()">
                     <div class="icon-box orange"><i class="fas fa-plus"></i></div>
-                    <strong>Nueva Reserva</strong>
+                    <div>
+                        <span>Agendar</span>
+                        <strong>Nueva Reserva</strong>
+                    </div>
                 </div>
             </div>
 
             <div class="calendar-section">
                 <div class="calendar-toolbar">
                     <div class="month-nav">
-                        <button class="btn-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="btn-nav" onclick="changeMonth(-1)" title="Mes anterior"><i
+                                class="fas fa-chevron-left"></i></button>
                         <h2 id="monthYear"></h2>
-                        <button class="btn-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                        <button class="btn-nav" onclick="changeMonth(1)" title="Mes siguiente"><i
+                                class="fas fa-chevron-right"></i></button>
+                        <button class="btn-today" onclick="goToToday()" title="Ir al mes actual">Hoy</button>
                     </div>
                     <div class="filter-box">
-                        <i class="fas fa-filter" style="color:#aaa; margin-right:5px"></i>
+                        <i class="fas fa-filter"></i>
                         <select id="cabinFilter" onchange="renderCalendar()">
-                            <option value="all">Todas las Cabañas</option>
-                            <option value="Cabaña 1">Cabaña 1</option>
-                            <option value="Cabaña 2">Cabaña 2</option>
-                            <option value="Cabaña 3">Cabaña 3</option>
-                            <option value="Cabaña 4">Cabaña 4</option>
-                            <option value="Cabaña 5">Cabaña 5</option>
+                            <option value="all">Todas las Cabañas (A - F)</option>
+                            <option value="Cabaña A">Cabaña A</option>
+                            <option value="Cabaña B">Cabaña B</option>
+                            <option value="Cabaña C">Cabaña C</option>
+                            <option value="Cabaña D">Cabaña D</option>
+                            <option value="Cabaña E">Cabaña E</option>
+                            <option value="Cabaña F">Cabaña F</option>
                         </select>
                     </div>
+                </div>
+
+                <div class="calendar-hint">
+                    <i class="fas fa-info-circle"></i> Hacé clic en cualquier día para agendar rápido, o sobre una barra
+                    para editar.
                 </div>
 
                 <div class="weekdays">
@@ -118,28 +122,38 @@
             </div>
 
             <div class="list-section">
-                <h3><i class="fas fa-list"></i> Próximas Reservas</h3>
+                <div class="list-header">
+                    <h3><i class="fas fa-list"></i> Reservas del Mes</h3>
+                    <span id="listCountBadge" class="count-badge">0</span>
+                </div>
                 <div id="bookingList" class="booking-list"></div>
             </div>
         </div>
 
         <div class="side-panel">
             <div class="alerts-section">
-                <h3>🔔 Movimientos de Hoy</h3>
+                <h3><i class="fas fa-bell"></i> Movimientos de Hoy</h3>
                 <div id="dailyAlerts">
-                    <div class="alert-card empty">Cargando...</div>
+                    <div class="alert-card alert-empty">Cargando...</div>
                 </div>
             </div>
+
             <div class="notes-section">
-                <h3><i class="fas fa-sticky-note"></i> Notas Rápidas</h3>
-                <textarea id="notesArea" placeholder="Escribe aquí tareas pendientes..."></textarea>
+                <div class="notes-header">
+                    <h3><i class="fas fa-sticky-note"></i> Notas Rápidas</h3>
+                    <span id="notesStatus" class="notes-status"></span>
+                </div>
+                <textarea id="notesArea"
+                    placeholder="Escribe aquí tareas pendientes, compras o recordatorios..."></textarea>
             </div>
 
             <div class="mini-legend">
-                <h4>Estados</h4>
-                <div class="legend-item"><span class="dot paid"></span> Pagado</div>
-                <div class="legend-item"><span class="dot deposit"></span> Señado</div>
-                <div class="legend-item"><span class="dot pending"></span> Pendiente</div>
+                <h4>Estados de Pago</h4>
+                <div class="legend-grid">
+                    <div class="legend-item"><span class="dot paid"></span> Pagado</div>
+                    <div class="legend-item"><span class="dot deposit"></span> Señado</div>
+                    <div class="legend-item"><span class="dot pending"></span> Pendiente</div>
+                </div>
             </div>
         </div>
     </div>
@@ -160,17 +174,18 @@
                     </div>
                     <div class="form-group icon-input">
                         <i class="fas fa-phone"></i>
-                        <input type="tel" id="guestPhone" placeholder="Teléfono">
+                        <input type="tel" id="guestPhone" placeholder="Teléfono (WhatsApp)">
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group" style="margin-bottom: 18px;">
                     <label>Cabaña asignada</label>
                     <select id="cabinName">
-                        <option value="Cabaña 1">Cabaña 1</option>
-                        <option value="Cabaña 2">Cabaña 2</option>
-                        <option value="Cabaña 3">Cabaña 3</option>
-                        <option value="Cabaña 4">Cabaña 4</option>
-                        <option value="Cabaña 5">Cabaña 5</option>
+                        <option value="Cabaña A">Cabaña A</option>
+                        <option value="Cabaña B">Cabaña B</option>
+                        <option value="Cabaña C">Cabaña C</option>
+                        <option value="Cabaña D">Cabaña D</option>
+                        <option value="Cabaña E">Cabaña E</option>
+                        <option value="Cabaña F">Cabaña F</option>
                     </select>
                 </div>
                 <div class="form-row">
@@ -185,11 +200,12 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Precio Noche</label>
-                        <input type="number" id="pricePerNight" placeholder="$" oninput="calculateTotalPreview()">
+                        <label>Precio por Noche</label>
+                        <input type="number" id="pricePerNight" placeholder="$" min="0"
+                            oninput="calculateTotalPreview()">
                     </div>
                     <div class="form-group">
-                        <label>Estado</label>
+                        <label>Estado de Pago</label>
                         <select id="paymentStatus">
                             <option value="pending">Pendiente</option>
                             <option value="deposit">Señado</option>
@@ -200,11 +216,14 @@
                 <div class="total-preview" id="totalPreview">Total estimado: $0</div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-cancel" onclick="deleteFromModal()" id="btnDeleteModal"
-                    style="display:none;">Borrar</button>
-                <div>
+                <button class="btn btn-cancel" onclick="deleteFromModal()" id="btnDeleteModal" style="display:none;">
+                    <i class="fas fa-trash-alt"></i> Borrar
+                </button>
+                <div class="modal-footer-right">
                     <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
-                    <button class="btn btn-save" onclick="saveBooking()">Guardar</button>
+                    <button class="btn btn-save" id="btnSaveBooking" onclick="saveBooking()">
+                        <i class="fas fa-check"></i> Guardar
+                    </button>
                 </div>
             </div>
         </div>

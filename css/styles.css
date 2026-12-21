@@ -46,40 +46,6 @@
 }
 
 /* =========================================
-   MODO OSCURO
-   ========================================= */
-body.dark-mode {
-    --primary: #7c83ff;
-    --primary-soft: rgba(124, 131, 255, 0.16);
-    --primary-gradient: linear-gradient(135deg, #5b62e0, #8a90ff);
-
-    --bg-body: #0f172a;
-    --bg-card: #1e293b;
-    --bg-subtle: #162033;
-    --bg-header: rgba(15, 23, 42, 0.92);
-    --bg-input: #0f172a;
-
-    --text-main: #f1f5f9;
-    --text-light: #94a3b8;
-    --border: #334155;
-    --day-border: #293548;
-
-    --today-bg: rgba(245, 158, 11, 0.12);
-    --today-border: #f59e0b;
-    --today-badge-bg: #f59e0b;
-    --today-badge-text: #0f172a;
-
-    --notes-bg: #27241a;
-    --notes-line: #363122;
-    --notes-border: #4a4229;
-    --notes-title: #facc15;
-    --notes-text: #fef08a;
-
-    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
-    --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.45);
-}
-
-/* =========================================
    LOADER INICIAL
    ========================================= */
 .app-loader {
@@ -158,7 +124,6 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* =========================================
@@ -435,7 +400,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -479,25 +444,6 @@ header {
     color: white;
 }
 
-.btn-today {
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--primary);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-today:hover {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary);
-}
-
 .filter-box {
     display: flex;
     align-items: center;
@@ -520,19 +466,6 @@ header {
     font-size: 0.88rem;
     font-weight: 500;
     width: auto;
-}
-
-.calendar-hint {
-    font-size: 0.78rem;
-    color: var(--text-light);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.calendar-hint i {
-    color: var(--primary);
 }
 
 .weekdays {
@@ -561,20 +494,18 @@ header {
     display: flex;
     flex-direction: column;
     padding: 4px;
-    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .day.empty {
     background: transparent;
     border-color: transparent;
-    cursor: default;
 }
 
 .day:not(.empty):hover {
-    border-color: var(--primary);
+    border-color: #cbd5e1;
     z-index: 5;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 }
 
 .day-number {
@@ -917,18 +848,10 @@ header {
     color: #1e8449;
 }
 
-body.dark-mode .alert-in {
-    color: #6ee7b7;
-}
-
 .alert-out {
     background: rgba(235, 59, 90, 0.14);
     border-left: 4px solid #eb3b5a;
     color: #c0392b;
-}
-
-body.dark-mode .alert-out {
-    color: #fda4af;
 }
 
 .alert-empty {
@@ -1388,17 +1311,6 @@ select:focus {
    ========================================= */
 div:where(.swal2-container) {
     z-index: 10000 !important;
-}
-
-body.dark-mode .swal2-popup {
-    background: #1e293b !important;
-    color: #f1f5f9 !important;
-}
-
-body.dark-mode .swal2-input {
-    background: #0f172a !important;
-    color: #f1f5f9 !important;
-    border-color: #334155 !important;
 }
 
 @media (max-width: 768px) {

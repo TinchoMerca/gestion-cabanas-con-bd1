@@ -62,33 +62,7 @@ const Toast = Swal.mixin({
 });
 
 // ==========================================
-// 3. TEMA CLARO / OSCURO
-// ==========================================
-function initTheme() {
-    const savedTheme = localStorage.getItem('cabinsTheme');
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark-mode');
-    }
-    updateThemeIcon();
-}
-
-function toggleTheme() {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    localStorage.setItem('cabinsTheme', isDark ? 'dark' : 'light');
-    updateThemeIcon();
-}
-
-function updateThemeIcon() {
-    const btn = document.getElementById('btnTheme');
-    if (!btn) return;
-    const isDark = document.body.classList.contains('dark-mode');
-    btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    btn.title = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
-}
-
-// ==========================================
-// 4. SISTEMA DE LOGIN (SEGURIDAD)
+// 3. SISTEMA DE LOGIN (SEGURIDAD)
 // ==========================================
 auth.onAuthStateChanged((user) => {
     if (user) {
@@ -168,7 +142,7 @@ function mostrarBotonLogout() {
 }
 
 // ==========================================
-// 5. LÓGICA DE DATOS (FIRESTORE)
+// 4. LÓGICA DE DATOS (FIRESTORE)
 // ==========================================
 function iniciarApp() {
     db.collection("reservas").onSnapshot((snapshot) => {
@@ -199,7 +173,7 @@ function iniciarApp() {
 }
 
 // ==========================================
-// 6. HELPERS DE FECHA (SIN BUG DE ZONA HORARIA)
+// 5. HELPERS DE FECHA (SIN BUG DE ZONA HORARIA)
 // ==========================================
 function parseLocalDate(dateStr) {
     if (!dateStr) return null;
@@ -232,10 +206,9 @@ function calculateNights(start, end) {
 }
 
 // ==========================================
-// 7. CALENDARIO Y UI
+// 6. CALENDARIO Y UI
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     renderCalendar();
 });
 
@@ -320,7 +293,7 @@ function renderCalendar() {
         });
 
         daysHTML += `
-        <div class="day ${isToday}" onclick="openModalWithDate('${dateStr}')">
+        <div class="day ${isToday}">
             <div class="day-number"><span>${i}</span></div>
             ${slotsHTML}
         </div>`;
@@ -347,13 +320,8 @@ function changeMonth(direction) {
     renderCalendar();
 }
 
-function goToToday() {
-    currentDate = new Date();
-    renderCalendar();
-}
-
 // ==========================================
-// 8. GUARDAR, EDITAR Y BORRAR RESERVAS
+// 7. GUARDAR, EDITAR Y BORRAR RESERVAS
 // ==========================================
 function saveBooking() {
     if (!auth.currentUser) return Swal.fire('Error', 'Debes iniciar sesión', 'error');
@@ -461,7 +429,7 @@ document.getElementById('notesArea').addEventListener('input', (e) => {
 });
 
 // ==========================================
-// 9. MODAL, VALIDACIONES Y UTILIDADES
+// 8. MODAL, VALIDACIONES Y UTILIDADES
 // ==========================================
 function checkOverlap(cabin, start, end, ignoreId = null) {
     const newStart = parseLocalDate(start);
@@ -489,20 +457,6 @@ function openModal() {
     document.getElementById('modalTitle').innerText = "Nueva Reserva";
     document.getElementById('btnDeleteModal').style.display = 'none';
     document.getElementById('bookingModal').style.display = 'flex';
-}
-
-function openModalWithDate(dateStr) {
-    if (!auth.currentUser) {
-        pedirLogin();
-        return;
-    }
-    openModal();
-    document.getElementById('checkIn').value = dateStr;
-
-    const nextDay = parseLocalDate(dateStr);
-    nextDay.setDate(nextDay.getDate() + 1);
-    document.getElementById('checkOut').value = formatDate(nextDay);
-    calculateTotalPreview();
 }
 
 function closeModal() {

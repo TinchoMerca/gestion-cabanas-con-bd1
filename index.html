@@ -45,9 +45,6 @@
         </div>
 
         <div class="header-actions">
-            <button class="btn-outline" id="btnTheme" onclick="toggleTheme()" title="Cambiar tema claro/oscuro">
-                <i class="fas fa-moon"></i>
-            </button>
             <button class="btn-outline btn-pdf" onclick="exportToPDF()" title="Descargar Reporte PDF">
                 <i class="fas fa-file-pdf"></i>
             </button>
@@ -88,7 +85,6 @@
                         <h2 id="monthYear"></h2>
                         <button class="btn-nav" onclick="changeMonth(1)" title="Mes siguiente"><i
                                 class="fas fa-chevron-right"></i></button>
-                        <button class="btn-today" onclick="goToToday()" title="Ir al mes actual">Hoy</button>
                     </div>
                     <div class="filter-box">
                         <i class="fas fa-filter"></i>
@@ -102,11 +98,6 @@
                             <option value="Cabaña F">Cabaña F</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="calendar-hint">
-                    <i class="fas fa-info-circle"></i> Hacé clic en cualquier día para agendar rápido, o sobre una barra
-                    para editar.
                 </div>
 
                 <div class="weekdays">
